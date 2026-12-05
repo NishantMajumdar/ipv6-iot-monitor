@@ -1,0 +1,18 @@
+services:
+  ipv6-monitor:
+    build: .
+    image: nishantmajumdar/ipv6-iot-monitor:latest
+    pull_policy: build
+    container_name: ipv6_iot_monitor
+    privileged: true
+    ipc: host
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    ports:
+      - "5000:5000"
+      - "8765:8765"
+    tty: true
+    stdin_open: true
